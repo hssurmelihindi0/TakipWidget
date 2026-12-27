@@ -1,80 +1,143 @@
+<div align="center">
+
+<img src="app/src-tauri/icons/128x128@2x.png" width="96" alt="TakipWidget simgesi">
+
 # TakipWidget
 
-Birden fazla AI aracının 5 saatlik / haftalık kotalarını, oturumlarını ve hesaplarını tek bir masaüstü
-widget'ında gösterir. Mimari için: [ARCHITECTURE.md](ARCHITECTURE.md).
+**Yapay zekâ araçlarınızın kotalarını, oturumlarını ve hesaplarını tek bir masaüstü widget'ında izleyin.**
 
-## Çalıştırma
+Claude Code · Codex · Antigravity · Gemini CLI · OpenCode · claude.ai / ChatGPT / Gemini web
 
-```bash
-# Widget (geliştirme modu)
-cd app && npm install && npx tauri dev
+[![Kurulum dosyaları](https://github.com/hssurmelihindi0/TakipWidget/actions/workflows/release.yml/badge.svg)](https://github.com/hssurmelihindi0/TakipWidget/actions/workflows/release.yml)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)
+![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB)
+![Rust](https://img.shields.io/badge/Rust-çekirdek-orange)
 
-# Çekirdeği tek başına denemek için CLI
-cargo run --release -p takip-core --bin takip -- usage      # kotalar
-cargo run --release -p takip-core --bin takip -- sessions   # oturumlar
-cargo run --release -p takip-core --bin takip -- collect    # SQLite'a yaz
-cargo run --release -p takip-core --bin takip -- report     # aylık analiz
+</div>
 
-# Dağıtım paketi (.dmg / .msi / .AppImage — her işletim sisteminde kendi üzerinde derlenir)
-cd app && npx tauri build
-```
+---
 
-Yerel veriler: `~/.takip/` (`takip.db`, `settings.json`). `TAKIP_HOME` ile değiştirilebilir.
+## Neden?
 
-## Durum
+Birden çok yapay zekâ aracı kullanıyorsanız "hangi hesapta ne kadar kota kaldı, 5 saatlik pencere ne zaman sıfırlanıyor, şu sohbet hangi bilgisayardaydı?" sorularının cevabı farklı uygulamalara dağılmış durumda. TakipWidget hepsini masaüstünün köşesinde duran küçük bir pencerede toplar; kota bitmek üzereyken işi başka bir araca ya da hesaba **devretmenizi** de kolaylaştırır.
 
-| Özellik | Durum |
+## Özellikler
+
+| | |
 |---|---|
-| Codex CLI/Desktop kota % + sıfırlanma | ✅ |
-| Claude Code: kesin % (Claude Desktop `plan-usage-history.json`), 5 saatlik blok, canlı oturumlar | ✅ |
-| Antigravity Desktop/CLI: model grubu başına kota % (uygulama açıkken), oturumlar, sohbet metni | ✅ |
-| OpenCode (yeni SQLite ve eski JSON formatı) | ✅ token + oturum (plan kotası yok) |
-| Gemini CLI (günlük istek sayısı; % için limit Ayarlar'dan) | ⚠️ yazıldı, bu makinede veri yok |
-| Hesap profilleri (ayrı ayar dizini + terminalde açma) | ✅ (Antigravity hariç) |
-| Devir: manuel / bildirim + tek tık / otomatik; Markdown devir paketi | ✅ |
-| SQLite geçmiş + aylık rapor + öneriler | ✅ |
-| Cihazlar arası senkron (Supabase, e-posta kodu ile giriş, Cihaz sekmesi) — kurulum: [docs/SUPABASE.md](docs/SUPABASE.md) | ✅ (sahte sunucuyla test edildi) |
-| Başka cihaza devir (uçtan uca şifreli), tarayıcı eklentisi (claude.ai / ChatGPT / Gemini web) | ✅ Faz 4 |
-| Hesap e-posta/plan bilgileri, kendi Postgres sunucusu, Sohbetler sayfası (aç / yaz), kullanılmamış kota uyarısı, telefondan erişim | ✅ Faz 5 |
+| 📊 **Kotalar** | 5 saatlik ve haftalık pencereler, yüzde ve sıfırlanma zamanı. Claude Code, Codex, Antigravity (model grubu başına), Gemini CLI (günlük istek), OpenCode (token). |
+| 💬 **Sohbetler** | Tüm araçlardaki ve tüm cihazlardaki sohbetler tek listede. **Aç** ile terminalde kaldığı yerden devam edin, **Yaz** ile widget'tan mesaj gönderin. |
+| 🔁 **Devir** | Kota biterken oturumu başka bir araca/hesaba taşıyan Markdown devir paketi: elle, bildirimle tek tık ya da otomatik. |
+| 👤 **Hesap profilleri** | Aynı araç için birden çok hesap; her biri kendi ayar dizininde, terminalde tek tıkla açılır. |
+| 💰 **Maliyet tahmini** | Token kullanımından yaklaşık API maliyeti. |
+| 📈 **Geçmiş ve rapor** | Yerel SQLite geçmişi, aylık analiz ve kullanım önerileri. |
+| 🔔 **Kullanılmamış kota uyarısı** | "Sıfırlanmaya X kala hâlâ %Y kaldıysa haber ver." |
+| ☁️ **Cihazlar arası senkron** | Supabase, kendi Postgres'iniz, Microsoft SQL Server veya MongoDB. Sohbet ve devir içerikleri **uçtan uca şifreli**. |
+| 📱 **Telefondan erişim** | QR kodu okutun; aynı ağdaki telefondan kota, sohbet ve devir ekranları. |
+| 🧩 **Tarayıcı eklentisi** | claude.ai, ChatGPT ve Gemini web sohbetlerini de listeye katar. |
 
-Hata ayıklama komutları: `takip profiles`, `takip package <profil> <oturum> [hedef]` (devir paketini
-başlatmadan yazdırır), `takip term-test [profil]` (terminal başlatmayı zararsız komutla dener),
-`takip sync-login <e-posta>`, `takip sync-verify <e-posta> <kod>`, `takip sync` (gönder + çek).
+## Kurulum
 
-## Faz 4 hata ayıklama komutları
+Hazır kurulum dosyaları [**Releases**](https://github.com/hssurmelihindi0/TakipWidget/releases) sayfasında:
+
+| Sistem | Dosya |
+|---|---|
+| macOS (Intel + Apple Silicon) | `.dmg` |
+| Windows | `.msi` veya `-setup.exe` |
+| Linux | `.AppImage`, `.deb` veya `.rpm` |
+
+> [!NOTE]
+> Kurulum dosyaları henüz imzasızdır.
+> **macOS:** ilk açılışta uygulamaya sağ tıklayıp **Aç** deyin; olmazsa `xattr -cr /Applications/TakipWidget.app`.
+> **Windows:** SmartScreen uyarısında **Ek bilgi → Yine de çalıştır**.
+
+### Kaynaktan derleme
+
+Gerekenler: [Rust](https://rustup.rs) (stable), Node.js 18+ ve [Tauri'nin sistem gereksinimleri](https://tauri.app/start/prerequisites/).
 
 ```bash
-takip set-key <parola>                                    # uçtan uca şifreleme anahtarı
-takip remote-send <profil> <oturum> <cihaz-id> <hedef-profil>
-takip remote-request <kaynak-cihaz-id> <oturum> <hedef-profil>
-takip inbox      # gelen paketleri çözer ve gösterir (başlatmaz)
-takip fulfill    # benden istenen paketleri hazırlayıp gönderir
-takip accept <devir-id>
+git clone https://github.com/hssurmelihindi0/TakipWidget.git
+cd TakipWidget/app
+npm install
+npx tauri dev      # geliştirme modu
+npx tauri build    # kendi sisteminiz için kurulum dosyası
 ```
 
-Tarayıcı eklentisi kurulumu: [extension/README.md](extension/README.md).
+Her sistemin kurulum dosyası kendi üzerinde derlenir. Üçünü birden üretmek için [Kurulum dosyaları](.github/workflows/release.yml) iş akışını Actions sekmesinden çalıştırın ya da `v*` etiketi gönderin.
 
-## Faz 5
+## Senkron kurulumu
 
-- **Hesap bilgileri:** e-posta, ad, plan, organizasyon, giriş türü. Kaynaklar:
-  - Claude Code: `.claude.json` → `oauthAccount`.
-  - Gemini CLI: `google_accounts.json`.
-  - Antigravity: yerel servis.
-  - Codex: oturum kayıtlarından plan ve hesap kimliği. E-posta okunmaz, çünkü yalnızca giriş anahtarı dosyasında duruyor; Hesap sekmesinden not olarak yazılabilir.
-- **Senkron arka ucu:** Supabase, kendi Postgres sunucunuz, Microsoft SQL Server ya da MongoDB ([docs/SELF_HOSTED.md](docs/SELF_HOSTED.md)). MongoDB için Atlas (`mongodb+srv://…`) ya da yerel sunucu (`mongodb://127.0.0.1:27017`) adresi girip bir kez **Şemayı kur** deyin.
-- **Sohbet sekmesi:** tüm cihazlardaki sohbetler.
-  - **Aç:** terminalde kaldığı yerden devam eder; web sohbeti tarayıcıda açılır. Başka cihazdaki sohbet o cihazda açılır.
-  - **Yaz:** araç arka planda bir tur çalışır (`claude -p --resume`, `codex exec resume`, `agy -p --conversation`, `opencode run --session`, `gemini --resume -p`). Yanıt widget'a gelir.
-    - "Dosya değişikliğine izin ver" kapalıyken araçlar kendi güvenli varsayılanıyla çalışır.
-    - Başka cihaza giden mesaj ve yanıt uçtan uca şifrelidir.
-    - Web sohbetlerinde mesajı tarayıcı eklentisi yazıp gönderir.
-- **Kullanılmamış kota uyarısı:** Ayar sekmesinde 5 saatlik ve haftalık pencereler için "sıfırlanmaya X kala, en az %Y kaldıysa".
-- **Telefondan erişim:** Ayar → "Telefondan erişim" → aç → QR'ı okut.
-  - Aynı ağdaki telefonda kota, sohbet, devir ve hesap ekranları çalışır.
-  - Ayarlar ve senkron bilgileri telefondan değiştirilemez.
+Senkron isteğe bağlıdır; kapalıyken her şey yerelde kalır.
+
+| Arka uç | Rehber |
+|---|---|
+| Supabase (e-posta koduyla giriş) | [docs/SUPABASE.md](docs/SUPABASE.md) |
+| Postgres · SQL Server · MongoDB | [docs/SELF_HOSTED.md](docs/SELF_HOSTED.md) |
+
+Ayar sekmesinde arka ucu seçip bağlantı bilgilerini girin, **Bağlantıyı dene**, ardından bir kez **Şemayı kur** deyin.
+
+## Veriler ve gizlilik
+
+- Yerel veriler `~/.takip/` altında (`takip.db`, `settings.json`); `TAKIP_HOME` ile değiştirilebilir.
+- Araçların kimlik dosyalarındaki giriş anahtarları okunmaz ve hiçbir yere gönderilmez.
+- Senkronda sohbet ve devir içerikleri cihazınızda belirlediğiniz parolayla şifrelenir; sunucu yalnızca şifreli veriyi görür.
+- Telefondan erişimde ayarlar ve senkron bilgileri değiştirilemez.
+
+## Mimari
+
+```
+crates/takip-core   Rust çekirdek: sağlayıcılar, SQLite, senkron, devir, şifreleme + `takip` CLI
+app/                Tauri 2 masaüstü uygulaması (vanilla TypeScript arayüz)
+extension/          Tarayıcı eklentisi (claude.ai / ChatGPT / Gemini web)
+server/             Kendi sunucunuz için Postgres (Docker) ve SQL Server şemaları
+supabase/           Supabase göç dosyaları
+```
+
+Ayrıntılar: [ARCHITECTURE.md](ARCHITECTURE.md).
+
+<details>
+<summary><b>Komut satırı (<code>takip</code>) ve hata ayıklama komutları</b></summary>
 
 ```bash
-takip chat-remote <cihaz-id> <oturum-id> open|message [metin]   # uzak sohbete komut
-takip cmd-run       # bana gelen komutları çalıştır
-takip cmd-results   # gönderdiğim komutların yanıtları
+cargo run --release -p takip-core --bin takip -- <komut>
+```
+
+| Komut | Ne yapar |
+|---|---|
+| `usage` · `sessions` | Kotaları / oturumları yazdırır |
+| `collect` · `report` | SQLite'a yazar / aylık analiz |
+| `profiles` | Hesap profilleri |
+| `package <profil> <oturum> [hedef]` | Devir paketini başlatmadan yazdırır |
+| `term-test [profil]` | Terminal başlatmayı zararsız komutla dener |
+| `sync-login <e-posta>` · `sync-verify <e-posta> <kod>` · `sync` | Supabase girişi ve senkron |
+| `set-key <parola>` | Uçtan uca şifreleme anahtarı |
+| `remote-send <profil> <oturum> <cihaz-id> <hedef-profil>` | Başka cihaza devir gönderir |
+| `remote-request <kaynak-cihaz-id> <oturum> <hedef-profil>` | Başka cihazdan devir ister |
+| `inbox` · `fulfill` · `accept <devir-id>` | Gelen devirler |
+| `chat-remote <cihaz-id> <oturum-id> open\|message [metin]` | Uzak sohbete komut |
+| `cmd-run` · `cmd-results` | Gelen komutları çalıştırır / yanıtları gösterir |
+
+</details>
+
+<details>
+<summary><b>Sağlayıcı ayrıntıları</b></summary>
+
+| Araç | Ne okunur | Durum |
+|---|---|---|
+| Claude Code | Kesin % (Claude Desktop kullanım geçmişi), 5 saatlik blok, canlı oturumlar, `.claude.json` hesap bilgisi | ✅ |
+| Codex CLI / Desktop | Kota % ve sıfırlanma, oturum kayıtlarından plan ve hesap kimliği | ✅ |
+| Antigravity | Model grubu başına kota (uygulama açıkken), oturumlar, sohbet metni | ✅ |
+| OpenCode | Token ve oturumlar (yeni SQLite ve eski JSON biçimi) | ✅ plan kotası yok |
+| Gemini CLI | Günlük istek sayısı; % için limit Ayarlar'dan | ⚠️ sınırlı test |
+| Web (eklenti) | claude.ai, ChatGPT, Gemini sohbetleri | ✅ |
+
+</details>
+
+## Katkı
+
+Hata bildirimleri ve öneriler için [Issues](https://github.com/hssurmelihindi0/TakipWidget/issues) açabilirsiniz. Değişiklik göndermeden önce:
+
+```bash
+cargo test --release -p takip-core
+cd app && npx tsc --noEmit
 ```
