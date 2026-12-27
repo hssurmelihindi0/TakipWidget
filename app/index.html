@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Takip</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header data-tauri-drag-region>
+      <span class="logo" data-tauri-drag-region>◔ Takip</span>
+      <span id="device" class="muted" data-tauri-drag-region></span>
+      <button id="btn-refresh" title="Yenile">↻</button>
+      <button id="btn-compact" title="Kompakt mod">▭</button>
+      <button id="btn-hide" title="Gizle">–</button>
+    </header>
+    <nav>
+      <button data-tab="usage" class="on">Kota</button>
+      <button data-tab="sessions">Sohbet</button>
+      <button data-tab="advice">Öneri</button>
+      <button data-tab="devices">Cihaz</button>
+      <button data-tab="accounts">Hesap</button>
+      <button data-tab="report">Rapor</button>
+      <button data-tab="cost">Maliyet</button>
+      <button data-tab="settings">Ayar</button>
+    </nav>
+    <div id="mini" title="Geniş moda dönmek için çift tıklayın"></div>
+    <main id="view"></main>
+    <div id="wizard" hidden></div>
+    <footer id="status" class="muted"></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

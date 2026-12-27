@@ -1,0 +1,30 @@
+# Derleme çıktıları
+target/
+dist/
+node_modules/
+
+# Tauri'nin ürettiği şema dosyaları (her derlemede yeniden oluşur)
+app/src-tauri/gen/
+
+# Gizli bilgiler ve yerel ayarlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+
+# Yerel veritabanları ve günlükler
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# İşletim sistemi ve editör
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

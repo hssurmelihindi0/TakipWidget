@@ -1,0 +1,24 @@
+[package]
+name = "takip-widget"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+name = "takip_widget_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+takip-core = { path = "../../crates/takip-core" }
+tiny_http = "0.12"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+uuid = { version = "1", features = ["v4"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"

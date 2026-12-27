@@ -1,0 +1,32 @@
+[package]
+name = "takip-core"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+dirs = "6"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+walkdir = "2"
+argon2 = "0.5"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+# Atlas (mongodb+srv) için dns-resolver; TLS rustls.
+mongodb = { version = "3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "sync", "rustls-tls", "dns-resolver"] }
+postgres = { version = "0.19", features = ["with-serde_json-1"] }
+tiny_http = "0.12"
+arboard = { version = "3", default-features = false }
+tiberius = { version = "0.12", default-features = false, features = ["tds73", "rustls"] }
+tokio = { version = "1", features = ["rt", "net", "time"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+
+# SQL Server için Windows tümleşik kimlik doğrulaması.
+[target.'cfg(windows)'.dependencies]
+tiberius = { version = "0.12", default-features = false, features = ["winauth"] }

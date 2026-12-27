@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; padding: 12px; font: 13px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; background: #15171c; color: #e6e8ee; }
+  h1 { font-size: 14px; margin: 0 0 8px; display: flex; justify-content: space-between; }
+  .muted { color: #8a90a0; font-size: 12px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5564f; margin-right: 6px; }
+  .dot.ok { background: #46c88c; }
+  select, button { width: 100%; font: inherit; border-radius: 6px; padding: 6px; margin-top: 8px; box-sizing: border-box; }
+  select { background: #1d2027; color: inherit; border: 1px solid #2a2e37; }
+  button { background: #46c88c; color: #0b1510; border: 0; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .box { background: #1d2027; border: 1px solid #2a2e37; border-radius: 8px; padding: 8px; margin-top: 8px; }
+  a { color: #8a90a0; }
+</style>
+</head>
+<body>
+  <h1><span>TakipWidget</span><a href="#" id="opts">ayarlar</a></h1>
+  <div id="conn" class="muted"><span class="dot"></span>bağlanıyor…</div>
+  <div class="box" id="chat">
+    <div id="ctitle">Bu sekmede sohbet yok</div>
+    <div class="muted" id="csite"></div>
+    <select id="target" disabled></select>
+    <button id="go" disabled>Bu sohbeti devret</button>
+  </div>
+  <p class="muted" id="msg"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

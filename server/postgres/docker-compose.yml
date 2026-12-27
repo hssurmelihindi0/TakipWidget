@@ -1,0 +1,20 @@
+# Şirket ağında ortak bir bilgisayarda TakipWidget senkron veritabanı.
+#   cp .env.example .env   # parolayı değiştirin
+#   docker compose up -d
+# Widget → Cihaz → "Kendi Postgres sunucum":
+#   postgres://takip:<parola>@<bu-bilgisayarın-ip>:5432/takip
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: takip
+      POSTGRES_USER: takip
+      POSTGRES_PASSWORD: ${TAKIP_DB_PASSWORD:?TAKIP_DB_PASSWORD .env içinde tanımlanmalı}
+    ports:
+      - "${TAKIP_DB_PORT:-5432}:5432"
+    volumes:
+      - takip-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+volumes:
+  takip-data:

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "TakipWidget köprüsü",
+  "version": "0.1.0",
+  "description": "claude.ai, ChatGPT ve Gemini web sohbetlerinin kota ve oturumlarını TakipWidget'a iletir; sohbeti başka bir araca devreder.",
+  "permissions": ["storage", "tabs", "alarms"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "http://127.0.0.1:47821/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*", "https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "TakipWidget" },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "browser_specific_settings": { "gecko": { "id": "takipwidget@local", "strict_min_version": "121.0" } }
+}
